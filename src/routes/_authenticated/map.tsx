@@ -205,8 +205,8 @@ function MapPage() {
         )}
       </div>
 
-      {/* bottom (above the floating nav) */}
-      <div className="absolute inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+6.5rem)] z-10 flex flex-col gap-3 px-4">
+      {/* bottom (above the floating nav); the full-width strip lets taps through to the map, only its cards catch them */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+6.5rem)] z-10 flex flex-col gap-3 px-4 [&>*]:pointer-events-auto">
         {me && (
           <button
             type="button"
