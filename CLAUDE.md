@@ -1277,6 +1277,12 @@ User decisions:
   only its hash is stored) → `'moved'` under the same rules as the claim; `/student` then opens `/auth?email=&found=1`
   (code step with «Βρήκαμε τον λογαριασμό σου»), signs out locally and mails the sign-in code. Old clients still work
   (p_email defaults to NULL → email_taken). Tests campus 115 (04a, 14s–t); recover-flow 7/7, signup 9, dayone 9.
+- **Live `is_student` drift ✔ (2026-12-04, account haralambop made in SQL + admin still got `not_student`)** — the live
+  `private.is_student` had been replaced OUTSIDE the migrations (joins `private.student_emails` with `verified_at`, needs an
+  open university, no admin bypass, no `student_gate` flag). `20261204100000_restore_is_student.sql` puts the repo
+  definition back. Diagnose live functions with `pg_get_functiondef(...)` split by lines (the SQL Editor cuts long cells).
+  `WebSockets now work from the container` (2026-12-04): live Realtime checks can run from Node (scratchpad
+  `walkie-live.mjs`) with temporary password accounts made in the SQL Editor.
 - **O1 ✔ Day-one academic value (2026-10-23, product directive; deployed 615795ea with O2/O3)** — no migration.
   `components/courses/pick-courses-card.tsx` `PickCoursesCard` on Campus (Όλα): "Τι μαθήματα έχεις στο Nο εξάμηνο;"
   = your department's courses of this semester (year y: Feb–Aug 2y, else 2y−1; years 1–6), core ticked → «Αποθήκευση
