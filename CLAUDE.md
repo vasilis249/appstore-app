@@ -1253,6 +1253,13 @@ User decisions:
   own; huntnewsnu.com answers 403 to a bare UA, 200 to the app's full SpeakBot UA). 1,740 institutions, 114 feeds; tests
   campus 117 (13o3–4), speak 136; browser sign-up with the 3 domains 12/12, signup 9, uoa 7. Data only, no deploy;
   applied live by the user 2026-12-25 (checked with the public key: 1,740 open, 6 + 10 colleges). Known limit of the sub-domain rule: alumni addresses (@alum.villanova.edu) also pass.
+- **«The sign-up code never comes» (user report 2026-12-25, OPEN: deliverability, not yet confirmed)** — live chain checked
+  without credentials: `/auth/v1/otp` with `create_user: false` for an existing non-academic account → the hook answers
+  422 (= Supabase reaches the Worker, signature + academic check ok, no mail sent); `/recover` to the user's own address →
+  200 (Brevo accepted). So nothing errors; suspect = the sender `…@gmail.com` (a free domain can't be DKIM-authenticated,
+  Brevo swaps it for a shared address; US universities on Microsoft 365 junk / quarantine it). Fix = a sender on an own
+  domain authenticated in Brevo (code + DKIM + DMARC) → Worker secret `MAIL_FROM_EMAIL` (no deploy). Code: the code screens
+  now say to check Junk; `api.auth-email.ts` logs Brevo's refusal (Worker logs). signup 9, reset 5, recover 7. Needs a deploy.
 - **Go-live 2026-11-22 ✔** — the user ran the 4 migrations (`…19100000`, `…20100000`, temple, push_voice_title) in the
   SQL Editor and deployed from the Mac with `SUPABASE_ANON_KEY=… bash scripts/deploy-prod.sh` (checked live: bundle has
   the project URL + publishable key, PKCE client, temple listed, anon gets 42501 on profiles / courses). INCIDENT before

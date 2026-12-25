@@ -84,5 +84,6 @@ async function sendMail(to: string, action: string, code: string | undefined): P
       htmlContent: `<div style="font:16px -apple-system,Segoe UI,sans-serif">${html}<p style="font-size:13px;color:#888">${lines[2]}</p></div>`,
     }),
   });
+  if (!res.ok) console.error("auth mail refused by Brevo:", res.status, await res.text());
   return res.ok;
 }
