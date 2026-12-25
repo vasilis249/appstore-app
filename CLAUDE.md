@@ -1251,8 +1251,8 @@ User decisions:
   @husky.neu.edu, 10 colleges, 5 years = co-op plans, Bouvé 6), positions 63 / 64; feeds The Villanovan, The Huntington
   News → campuslife, Northeastern Global News → announcements (parsed by `ingest_feed_xml`; Villanova has no RSS of its
   own; huntnewsnu.com answers 403 to a bare UA, 200 to the app's full SpeakBot UA). 1,740 institutions, 114 feeds; tests
-  campus 117 (13o3–4), speak 136; browser sign-up with the 3 domains 12/12, signup 9, uoa 7. Data only, no deploy; NOT
-  applied live yet (SQL Editor). Known limit of the sub-domain rule: alumni addresses (@alum.villanova.edu) also pass.
+  campus 117 (13o3–4), speak 136; browser sign-up with the 3 domains 12/12, signup 9, uoa 7. Data only, no deploy;
+  applied live by the user 2026-12-25 (checked with the public key: 1,740 open, 6 + 10 colleges). Known limit of the sub-domain rule: alumni addresses (@alum.villanova.edu) also pass.
 - **Go-live 2026-11-22 ✔** — the user ran the 4 migrations (`…19100000`, `…20100000`, temple, push_voice_title) in the
   SQL Editor and deployed from the Mac with `SUPABASE_ANON_KEY=… bash scripts/deploy-prod.sh` (checked live: bundle has
   the project URL + publishable key, PKCE client, temple listed, anon gets 42501 on profiles / courses). INCIDENT before
